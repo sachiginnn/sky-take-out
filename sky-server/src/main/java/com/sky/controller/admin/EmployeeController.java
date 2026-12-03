@@ -4,6 +4,7 @@ import com.sky.constant.JwtClaimsConstant;
 import com.sky.dto.EmployeeDTO;
 import com.sky.dto.EmployeeLoginDTO;
 import com.sky.dto.EmployeePageQueryDTO;
+import com.sky.dto.PasswordEditDTO;
 import com.sky.entity.Employee;
 import com.sky.properties.JwtProperties;
 import com.sky.result.PageResult;
@@ -112,7 +113,7 @@ public class EmployeeController {
     }
 
     @GetMapping("/{id}")
-    @ApiOperation("编辑员工")
+    @ApiOperation("根据id查找员工")
     public Result<Employee> getById(@PathVariable Long id){
         Employee employee = employeeService.getById(id);
         return Result.success(employee);
@@ -124,6 +125,15 @@ public class EmployeeController {
         log.info("编辑员工信息："+employeeDTO);
         employeeService.update(employeeDTO);
         return Result.success();
+    }
+
+
+    @ApiOperation("修改密码")
+    @PutMapping("/editPassword")
+    public Result updatePass(@RequestBody PasswordEditDTO passwordEditDTO){
+        Employee employee = employeeService.getById(passwordEditDTO.getEmpId());
+        return Result.success();
+
     }
 
 }

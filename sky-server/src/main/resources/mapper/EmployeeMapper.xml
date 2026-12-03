@@ -14,7 +14,7 @@
         order by create_time desc
     </select>
 
-    <update id="update" parameterType="Employee">
+    <update id="update" parameterType="com.sky.entity.Employee">
         update employee
         <set>
             <if test="name != null">
@@ -36,21 +36,23 @@
                 status = #{status},
             </if>
             <if test="createTime != null">
-                createTime = #{createTime},
+                create_time = #{createTime},
             </if>
             <if test="updateTime != null">
-                updateTime = #{updateTime},
+                update_time = #{updateTime},
             </if>
             <if test="createUser != null">
-                createUser = #{createUser},
+                create_user = #{createUser},
             </if>
             <if test="updateUser != null">
-                updateUser = #{updateUser},
+                update_user = #{updateUser},
             </if>
             <if test="idNumber != null">
-                idNumber = #{idNumber},
+                id_number = #{idNumber},
             </if>
         </set>
-        where id= = #{id};
+        where id = #{id}
     </update>
+
 </mapper>
+
