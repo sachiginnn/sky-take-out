@@ -6,6 +6,7 @@ import com.sky.dto.DishPageQueryDTO;
 import com.sky.entity.Dish;
 import com.sky.enumeration.OperationType;
 import com.sky.vo.DishVO;
+import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 
@@ -26,4 +27,16 @@ public interface DishMapper {
 
     //菜品分页查询
     Page<DishVO> pageQuery(DishPageQueryDTO dishPageQueryDTO);
+
+    //根据主键查询菜品
+    @Select(("select * from dish where id = #{id}"))
+    Dish getById(long id);
+
+    //根据主键删除菜品
+    @Delete("delete from dish where id = #{id}")
+    void deleteById(Long id);
+
+    //删除菜品关联的口味数据
+    @Delete("delete from dish_flavor where dish_id = #{dishId}")
+    void deleteByDishId(Long dishId);
 }

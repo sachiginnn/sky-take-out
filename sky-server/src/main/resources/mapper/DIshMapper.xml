@@ -10,6 +10,7 @@
             VALUES
         (#{name},#{categoryId}, #{price}, #{image}, #{description}, #{status}, #{createTime}, #{updateTime}, #{createUser}, #{updateUser})
     </insert>
+    <delete id="deleteBatch"></delete>
 
     <select id="pageQuery" resultType="com.sky.vo.DishVO">
         select d.* , c.name as categoryName from dish d left join category c on d.category_id = c.id
