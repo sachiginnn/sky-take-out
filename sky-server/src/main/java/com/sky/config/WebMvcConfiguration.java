@@ -69,6 +69,8 @@ public class WebMvcConfiguration extends WebMvcConfigurationSupport {
     protected void addResourceHandlers(ResourceHandlerRegistry registry) {
         registry.addResourceHandler("/doc.html").addResourceLocations("classpath:/META-INF/resources/");
         registry.addResourceHandler("/webjars/**").addResourceLocations("classpath:/META-INF/resources/webjars/");
+        //静态资源映射，将图片访问路径映射到本地存储路径
+        registry.addResourceHandler("/images/**").addResourceLocations("file:D:/Springboot_Test/images/");
     }
 
     /**
