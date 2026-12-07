@@ -34,6 +34,22 @@ public class DIshServiceImpl implements DishService {
     @Autowired
     private SetmealDishMapper setmealDishMapper;
 
+    //根据id查询菜品和对应的口味数据
+    public DishVO getByIdWithFlavor(Long id) {
+        //查询菜品数据
+        Dish dish = dishMapper.getById(id);
+
+        //根据菜品id查询口味数据
+        List<DishFlavor> dishFlavors = dishFlavorMapper.getByDishId(id);
+
+        //封装
+        DishVO dishVO = new DishVO();
+        BeanUtils.copyProperties(dish,dishVO);
+        dishVO.setFlavors(dishFlavors);
+
+        return dishVO;
+    }
+
     //新增菜品和对应的口味数据
     @Transactional
     public void saveWithFlavor(DishDTO dishDTO) {
@@ -90,4 +106,5 @@ public class DIshServiceImpl implements DishService {
         }
 
     }
+
 }
