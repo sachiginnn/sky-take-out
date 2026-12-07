@@ -174,4 +174,13 @@ public class DIshServiceImpl implements DishService {
 
     }
 
+    //根据分类id查询菜品
+    public List<Dish> list(Long categoryId) {
+        Dish dish = Dish.builder()
+                .id(categoryId)
+                .status(StatusConstant.ENABLE)
+                .build();
+        return dishMapper.list(dish);
+    }
+
 }
