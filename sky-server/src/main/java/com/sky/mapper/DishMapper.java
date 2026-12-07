@@ -36,10 +36,8 @@ public interface DishMapper {
     @Delete("delete from dish where id = #{id}")
     void deleteById(Long id);
 
-    //删除菜品关联的口味数据
-    @Delete("delete from dish_flavor where dish_id = #{dishId}")
-    void deleteByDishId(Long dishId);
+    //根据id动态修改菜品表
+    @AutoFill(OperationType.UPDATE)
+    void update(Dish dish);
 
-    //根据id查询菜品和对应的口味数据
-    DishVO getByIdWithFlavor(Long id) ;
 }

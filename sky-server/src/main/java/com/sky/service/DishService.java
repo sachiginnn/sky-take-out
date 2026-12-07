@@ -20,4 +20,10 @@ public interface DishService {
 
     //批量删除菜品和口味表的数据
     void deleteBatch(List<Long> ids);
+
+    //根据id修改菜品和口味
+    void updateWithFlavor(DishDTO dishDTO);
+
+    //菜品起售停售
+    void startOrStop(Integer status, Long id);
 }
