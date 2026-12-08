@@ -92,8 +92,27 @@ public class SetmealServiceImpl implements SetmealService {
          return setmealVO;
     }
 
-    @Override
+    @Transactional
     public void update(SetmealDTO setmealDTO) {
+        Setmeal setmeal = new Setmeal();
+        BeanUtils.copyProperties(setmealDTO, setmeal);
 
+        //1、修改套餐表，执行update
+        setmealMapper.update(setmeal);
+
+        //套餐id
+        Long setmealId = setmealDTO.getId();
+
+        //2、删除套餐和菜品的关联关系，操作setmeal_dish表，执行delete
+        setmealDishMapper.deleteBySetmealId(setmealId);
+
+        //将setmealId赋值给setmealDishes
+        List<SetmealDish> setmealDishes = setmealDTO.getSetmealDishes();
+        for(SetmealDish setmealDish : setmealDishes){
+            setmealDish.setSetmealId(setmealId);
+        }
+        //3、重新插入套餐和菜品的关联关系，操作setmeal_dish表，执行insert
+        setmealDishMapper.insertBatch(setmealDishes);
     }
+
 }
