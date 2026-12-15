@@ -11,3 +11,6 @@ sky:
     port: 6379
     password: 123456
     database: 1
+  wechat:
+    appid: wx84823209e27e3a2e
+    secret: 1cbc4e5221fd2a72748312c2d6bde967
