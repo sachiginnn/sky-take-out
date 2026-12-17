@@ -75,7 +75,7 @@ public class DishController {
         dishService.updateWithFlavor(dishDTO);
 
         cleanCache("dish_*");
-        
+
         return Result.success();
     }
 

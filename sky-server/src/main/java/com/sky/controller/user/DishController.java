@@ -41,9 +41,9 @@ public class DishController {
 
         //查询redis中是否存在菜品数据
         List<DishVO> list = (List<DishVO>)redisTemplate.opsForValue().get(key);
-        if (list == null && list.size() > 0) {
+        if (list != null && list.size() > 0) {
             //存在则直接返回
-            return Result.success();
+            return Result.success(list);
         }
 
         Dish dish = new Dish();
