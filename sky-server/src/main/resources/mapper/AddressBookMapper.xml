@@ -2,6 +2,12 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
 <mapper namespace="com.sky.mapper.AddressBookMapper">
 
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        insert into address_book
+            (user_id, consignee, phone, sex, province_code, province_name, city_code, city_name, district_code,district_name, detail, label, is_default)
+            values (#{userId}, #{consignee}, #{phone}, #{sex}, #{provinceCode}, #{provinceName}, #{cityCode}, #{cityName},#{districtCode}, #{districtName}, #{detail}, #{label}, #{isDefault})
+    </insert>
+
     <select id="list" parameterType="AddressBook" resultType="AddressBook">
         select * from address_book
         <where>
