@@ -8,7 +8,7 @@
         VALUES (#{number},#{status},#{userId},#{addressBookId},#{orderTime},#{checkoutTime},#{payMethod},#{payStatus},#{amount},#{remark},#{phone},#{address},#{userName},#{consignee},#{cancelReason},#{rejectionReason},#{cancelTime},#{estimatedDeliveryTime},#{deliveryStatus},#{deliveryTime},#{packAmount},#{tablewareNumber},#{tablewareStatus})
     </insert>
 
-    <update id="update" parameterType="com.sky.entity.Orders">
+    <update id="update" parameterType="com.sky.entity.Orders" useGeneratedKeys="true" keyProperty="id">
         update orders
         <set>
             <if test="cancelReason != null and cancelReason!='' "> cancel_reason=#{cancelReason}, </if>
