@@ -1,5 +1,6 @@
 package com.sky.service;
 
+import com.sky.dto.OrdersConfirmDTO;
 import com.sky.dto.OrdersPageQueryDTO;
 import com.sky.dto.OrdersPaymentDTO;
 import com.sky.dto.OrdersSubmitDTO;
@@ -34,6 +35,9 @@ public interface OrderService {
 
     //条件搜索订单
     PageResult conditionSearch(OrdersPageQueryDTO ordersPageQueryDTO);
+
+    //接单
+    void confirm(OrdersConfirmDTO ordersConfirmDTO);
 
 
 //    /**
