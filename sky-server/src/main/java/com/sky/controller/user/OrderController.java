@@ -59,4 +59,11 @@ public class OrderController {
         OrderVO orderVO = orderService.details(id);
         return Result.success(orderVO);
     }
+
+    @PutMapping("/cancel/{id}")
+    @ApiOperation("取消订单")
+    public Result cancel(@PathVariable("id") Long id){
+        orderService.userCancelById(id);
+        return Result.success();
+    }
 }
