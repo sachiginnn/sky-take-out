@@ -29,4 +29,7 @@ public interface ShoppingCartMapper {
     //根据id删除购物车数据
     @Delete("delete from shopping_cart where id = #{id}")
     void deleteById(Long id);
+
+    //批量插入购物车
+    void insertBatch(List<ShoppingCart> cartList);
 }

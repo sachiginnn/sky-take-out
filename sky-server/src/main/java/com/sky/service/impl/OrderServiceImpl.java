@@ -196,7 +196,7 @@ public class OrderServiceImpl implements OrderService {
         return orderVO;
     }
 
-    @Override
+    @Transactional
     public void userCancelById(Long id) {
 //        待支付和待接单状态下，用户可直接取消订单
         // 根据id查询订单
@@ -227,6 +227,33 @@ public class OrderServiceImpl implements OrderService {
         orders.setCancelReason(MessageConstant.CANCEL_REASSON);
         orders.setCancelTime(LocalDateTime.now());
         orderMapper.update(orders);
+
+    }
+
+    @Override
+    public void repetition(Long id) {
+
+        // 查询当前用户id
+        Long userId = BaseContext.getCurrentId();
+
+        // 根据订单id查询当前订单详情
+        List<OrderDetail> orderDetailList = orderDetailMapper.getByOrderId(id);
+
+        // 将订单详情对象转换为购物车对象
+//        List<ShoppingCart> shoppingCartList = orderDetailList.stream().map(x -> {
+//                    ShoppingCart shoppingCart = new ShoppingCart();
+        List<ShoppingCart> cartList = new ArrayList<>();
+        for (OrderDetail orderDetail : orderDetailList) {
+            ShoppingCart shoppingCart = new ShoppingCart();
+            //copyProperties(source, target, editable)
+            BeanUtils.copyProperties(orderDetail, shoppingCart,"id");
+            shoppingCart.setUserId(userId);
+            shoppingCart.setCreateTime(LocalDateTime.now());
+            cartList.add(shoppingCart);
+        }
+
+        //批量插入购物车
+        shoppingCartMapper.insertBatch(cartList);
 
     }
 
