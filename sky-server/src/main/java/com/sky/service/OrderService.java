@@ -42,6 +42,12 @@ public interface OrderService {
     //商家取消订单
     void cancel(OrdersCancelDTO ordersCancelDTO);
 
+    //派送订单
+    void delivery(Long id);
+
+    //完成订单
+    void complete(Long id);
+
 
 //    /**
 //     * 支付成功，修改订单状态
