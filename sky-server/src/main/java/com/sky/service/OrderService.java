@@ -39,6 +39,9 @@ public interface OrderService {
     //拒单
     void rejection(OrdersRejectionDTO ordersRejectionDTO);
 
+    //商家取消订单
+    void cancel(OrdersCancelDTO ordersCancelDTO);
+
 
 //    /**
 //     * 支付成功，修改订单状态
