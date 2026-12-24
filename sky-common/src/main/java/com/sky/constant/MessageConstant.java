@@ -26,6 +26,7 @@ public class MessageConstant {
     public static final String EMPLOYEE_IS_NOTNULL = "此ID已存在";
     public static final String FLIE_NAME_ERROR = "文件不合法，请重新上传！";
     public static final String NO_ADDRESS = "没有查询到默认地址";
-    public static final String CANCEL_REASSON = "点错了";
+    public static final String CANCEL_REASSON = "用户端已取消";
+    public static final String CANCEL_REASON = "订单已超时";
 
 }
