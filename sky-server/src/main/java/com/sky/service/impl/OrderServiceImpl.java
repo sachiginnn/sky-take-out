@@ -1,5 +1,6 @@
 package com.sky.service.impl;
 
+import com.alibaba.fastjson.JSON;
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
 import com.github.xiaoymin.knife4j.core.util.CollectionUtils;
@@ -20,6 +21,7 @@ import com.sky.utils.WeChatPayUtil;
 import com.sky.vo.OrderPaymentVO;
 import com.sky.vo.OrderSubmitVO;
 import com.sky.vo.OrderVO;
+import com.sky.websocket.WebSocketServer;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -27,7 +29,9 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class OrderServiceImpl implements OrderService {
@@ -49,6 +53,9 @@ public class OrderServiceImpl implements OrderService {
 
     @Autowired
     private WeChatPayUtil weChatPayUtil;
+
+    @Autowired
+    private WebSocketServer webSocketServer;
 
     //用户下单
     @Transactional
@@ -129,7 +136,7 @@ public class OrderServiceImpl implements OrderService {
         orders.setStatus(Orders.TO_BE_CONFIRMED);
         //已支付
         orders.setPayStatus(Orders.PAID);
-        orders.setOrderTime(LocalDateTime.now());
+        orders.setCheckoutTime(LocalDateTime.now());
         //根据订单号查询订单
         Orders ordersDB = orderMapper.getByNumber(ordersPaymentDTO.getOrderNumber());
         if (ordersDB == null) {
@@ -139,6 +146,17 @@ public class OrderServiceImpl implements OrderService {
         orders.setId(ordersDB.getId());
         //更新订单数据
         orderMapper.update(orders);
+
+        //来单提醒
+        //通过websocket向用户端浏览器推送数据
+        //1：来单提醒 2：客户催单
+        Map<String,Object> map = new HashMap<>();
+        map.put("type",1);
+        map.put("orderId",ordersDB.getId());
+        map.put("content",MessageConstant.ORDER_ALERT);
+        String json = JSON.toJSONString(map);
+        webSocketServer.sendToAllClient(json);
+
         //组合orderpaymentvo返回
         OrderPaymentVO orderPaymentVO = new OrderPaymentVO();
         //设置为已付款
